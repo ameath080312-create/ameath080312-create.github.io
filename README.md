@@ -13,6 +13,9 @@
 双击 **`start.cmd`**，然后浏览器打开 <http://127.0.0.1:4100>。
 改文章或 CSS 会自动重新生成，刷新浏览器即可看到，`Ctrl+C` 停止。
 
+> `_config.yml` 里的 `url` 已经写成线上地址 <https://ameath080312-create.github.io>，
+> 这只影响 RSS / sitemap / og 标签里的绝对地址；站内链接都是根路径，本地预览照样能用。
+
 命令行等价写法（注意不要用 `npx hexo`，本机装的是局部依赖）：
 
 ```
@@ -147,62 +150,61 @@ excerpt: 首页列表里显示的一句摘要（可省略，省略时自动截�
 
 ---
 
-## 六、部署到 GitHub Pages
+## 六、部署到 GitHub Pages（已按你的账号配好）
 
-先把 `_config.yml` 的 `url` 改成最终地址（用户站 `https://用户名.github.io`，
-项目站 `https://用户名.github.io/仓库名`，后者还要加一行 `root: /仓库名/`）。
-
-### 方式 A：GitHub Actions（推荐，不用本地部署命令）
-
-1. 新建仓库，把 `blog` 目录内容 `git init` 后推上去（`.gitignore` 已排除 `node_modules`、`public`）。
-2. 在仓库里新建 `.github/workflows/pages.yml`：
+现在 `_config.yml` 里已经是：
 
 ```yaml
-name: Deploy Hexo to Pages
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install --ignore-scripts
-      - run: npx hexo generate
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-    steps:
-      - uses: actions/deploy-pages@v4
-```
-
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**，推一次代码即可。
-
-### 方式 B：本地 `hexo deploy`（`hexo-deployer-git` 已装好）
-
-1. `_config.yml` 里：
-
-```yaml
+url: https://ameath080312-create.github.io
+root: /
 deploy:
   type: git
-  repo: https://github.com/你的用户名/你的用户名.github.io.git
+  repo: https://github.com/ameath080312-create/ameath080312-create.github.io.git
   branch: main
 ```
 
-2. 执行 `node node_modules\hexo\bin\hexo clean && node node_modules\hexo\bin\hexo generate && node node_modules\hexo\bin\hexo deploy`
-   （会生成 `.deploy_git` 再推，首次要输 GitHub 账号 / Token）。
+本地 git 仓库也已经 init 并提交过（commit `init: 热尘的博客`），远端 `origin` 已指向上面那个仓库。
+
+### 剩下 4 步（要你手动做，因为推送要登录你的 GitHub）
+
+1. **建仓库**：打开 <https://github.com/new>，仓库名必须填 `ameath080312-create.github.io`
+   （和用户名一模一样），选 **Public**，**不要**勾 Add a README / .gitignore / license。
+2. **推送**：在 `C:\Users\15252\Desktop\ai工作区\blog` 打开终端（或在这个目录右键 → Git Bash Here）执行：
+
+   ```
+   git push -u origin main
+   ```
+
+   第一次会弹 GitHub 登录窗口（Git Credential Manager），浏览器里点授权即可。
+   如果没弹窗，就手动输入用户名 + **Personal Access Token**（Settings → Developer settings →
+   Personal access tokens → Fine-grained tokens，勾 `repo` 权限；**不要**用账号密码，GitHub 早就不支持了）。
+3. **开 Pages**：仓库 → Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
+4. **等**：仓库 → Actions，会看到 `Deploy Hexo to Pages` 在跑，绿的之后访问
+   <https://ameath080312-create.github.io>。
+
+`.github/workflows/pages.yml` 已经写好在仓库里了：以后你只要 `git push`，它就会自动
+`npm ci` → `hexo generate` → 发布，不用本地跑 deploy。
+
+### 备用：本地 `hexo deploy`（不想用 Actions 时）
+
+```
+node node_modules\hexo\bin\hexo clean
+node node_modules\hexo\bin\hexo generate
+node node_modules\hexo\bin\hexo deploy
+```
+
+它会把 `public` 复制到 `.deploy_git` 再强推上去（同样需要 GitHub 登录）。
+注意这条路的 Pages Source 要选 **Deploy from a branch → main / (root)**，
+不能和 Actions 同时用，二选一。
+
+### 以后更新博客的节奏
+
+```
+# 写完文章后
+git add -A
+git commit -m "post: 新文章标题"
+git push          # Actions 自动发布，约 1 分钟
+```
 
 ---
 
