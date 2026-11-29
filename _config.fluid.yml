@@ -150,7 +150,7 @@ footer:
 # ---------------- 首页 ----------------
 index:
   banner_img: /img/banner.svg
-  banner_img_height: 100
+  banner_img_height: 62
   banner_mask_alpha: 0.28
   slogan:
     enable: true
