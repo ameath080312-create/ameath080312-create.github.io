@@ -1,11 +1,11 @@
 # ============================================================
 #  Fluid 主题配置（覆盖层）
-#  说明：这里只写需要改的项，其余沿用主题默认值
-#  完整可选项见：themes/fluid/_config.yml 或 node_modules/hexo-theme-fluid/_config.yml
+#  风格：爱弥斯 · 樱花白昼（浅粉白 / 大圆角 / 柔和阴影）
+#  完整可选项见：node_modules/hexo-theme-fluid/_config.yml
 # ============================================================
 
 favicon: /img/favicon.svg
-apple_touch_icon: /img/avatar.svg
+apple_touch_icon: /img/avatar-ame.png
 tab_title_separator: " · "
 
 # ---------------- 代码块 ----------------
@@ -38,63 +38,63 @@ fun_features:
   progressbar:
     enable: true
     height_px: 3
-    color: "#a855f7"
+    color: "#ef6fa9"
 
 # ---------------- 明暗模式 ----------------
 dark_mode:
   enable: true
-  default: dark
+  default: light
 
 # ---------------- 配色 ----------------
 color:
-  body_bg_color: "#f4f1fa"
-  body_bg_color_dark: "#0a0712"
+  body_bg_color: "#fdf6fa"
+  body_bg_color_dark: "#100a14"
 
-  navbar_bg_color: "#120c1e"
-  navbar_bg_color_dark: "#0d0917"
+  navbar_bg_color: "#ffffff"
+  navbar_bg_color_dark: "#150e1b"
 
-  navbar_text_color: "#f2ecff"
-  navbar_text_color_dark: "#e6dcff"
+  navbar_text_color: "#5d4a56"
+  navbar_text_color_dark: "#e8dbe4"
 
-  subtitle_color: "#ffffff"
-  subtitle_color_dark: "#f3ecff"
+  subtitle_color: "#4a3243"
+  subtitle_color_dark: "#ffd9e8"
 
-  text_color: "#2c2438"
-  text_color_dark: "#c9c3d6"
+  text_color: "#3b2c37"
+  text_color_dark: "#efe3ea"
 
-  sec_text_color: "#6f6683"
-  sec_text_color_dark: "#9a90ae"
+  sec_text_color: "#93808d"
+  sec_text_color_dark: "#a893a3"
 
   board_color: "#ffffff"
-  board_color_dark: "#141020"
+  board_color_dark: "#191121"
 
-  post_text_color: "#332b42"
-  post_text_color_dark: "#c6bfd4"
+  post_text_color: "#4a3a45"
+  post_text_color_dark: "#ded0da"
 
-  post_heading_color: "#1d1628"
-  post_heading_color_dark: "#f1eafd"
+  post_heading_color: "#3b2c37"
+  post_heading_color_dark: "#f7ecf2"
 
-  post_link_color: "#7c3aed"
-  post_link_color_dark: "#c084fc"
+  post_link_color: "#d9548f"
+  post_link_color_dark: "#ff8cc6"
 
-  link_hover_color: "#d946ef"
-  link_hover_color_dark: "#f0abfc"
+  link_hover_color: "#ef6fa9"
+  link_hover_color_dark: "#ffb3d6"
 
-  link_hover_bg_color: "#f4effc"
-  link_hover_bg_color_dark: "#221a33"
+  link_hover_bg_color: "#fdf1f6"
+  link_hover_bg_color_dark: "#221732"
 
-  line_color: "#e8e2f2"
-  line_color_dark: "#2a2140"
+  line_color: "#f1dde8"
+  line_color_dark: "#2c1f37"
 
-  scrollbar_color: "#cfc6e0"
-  scrollbar_color_dark: "#3b2f55"
-  scrollbar_hover_color: "#a998c4"
-  scrollbar_hover_color_dark: "#57437a"
+  scrollbar_color: "#f7c8dd"
+  scrollbar_color_dark: "#3a2a49"
+  scrollbar_hover_color: "#ef9dc2"
+  scrollbar_hover_color_dark: "#5a4070"
 
-  button_bg_color: "#f4effc"
-  button_bg_color_dark: "#201930"
-  button_hover_bg_color: "#ece2fb"
-  button_hover_bg_color_dark: "#2c2142"
+  button_bg_color: "#fdf1f6"
+  button_bg_color_dark: "#201630"
+  button_hover_bg_color: "#fbe3ee"
+  button_hover_bg_color_dark: "#2c1f3f"
 
 # ---------------- 字体 ----------------
 font:
@@ -109,7 +109,7 @@ navbar:
   ground_glass:
     enable: true
     px: 6
-    alpha: 0.55
+    alpha: 0.72
   menu:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
     - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
@@ -149,9 +149,9 @@ footer:
 
 # ---------------- 首页 ----------------
 index:
-  banner_img: /img/banner.svg
+  banner_img: /img/banner-ame.jpg
   banner_img_height: 62
-  banner_mask_alpha: 0.28
+  banner_mask_alpha: 0.12
   slogan:
     enable: true
     text: "记录一些想法与笔记"
@@ -174,9 +174,9 @@ index:
 
 # ---------------- 文章页 ----------------
 post:
-  banner_img: /img/banner.svg
-  banner_img_height: 68
-  banner_mask_alpha: 0.3
+  banner_img: /img/banner-ame.jpg
+  banner_img_height: 60
+  banner_mask_alpha: 0.12
   default_index_img:
   meta:
     author:
@@ -237,30 +237,30 @@ post:
 
 # ---------------- 关于页 ----------------
 about:
-  banner_img: /img/banner.svg
-  banner_img_height: 60
-  banner_mask_alpha: 0.3
-  avatar: /img/avatar.svg
+  banner_img: /img/banner-ame.jpg
+  banner_img_height: 58
+  banner_mask_alpha: 0.12
+  avatar: /img/avatar-ame.png
   name: "Apocalypse"
   intro: "一句话介绍自己"
   icons:
-    - { class: "iconfont icon-github-fill", link: "https://github.com/ameath080312-create", color: "#ffffff", hover_color: "#c084fc" }
-    - { class: "iconfont icon-mail-fill", link: "mailto:ameath080312@icloud.com", color: "#ffffff", hover_color: "#c084fc" }
-    - { class: "iconfont icon-rss-fill", link: "/atom.xml", color: "#ffffff", hover_color: "#c084fc" }
+    - { class: "iconfont icon-github-fill", link: "https://github.com/ameath080312-create", color: "#7b5f6f", hover_color: "#ef6fa9" }
+    - { class: "iconfont icon-mail-fill", link: "mailto:ameath080312@icloud.com", color: "#7b5f6f", hover_color: "#ef6fa9" }
+    - { class: "iconfont icon-rss-fill", link: "/atom.xml", color: "#7b5f6f", hover_color: "#ef6fa9" }
 
 # ---------------- 分类 / 标签 / 归档页 ----------------
 category:
-  banner_img: /img/banner.svg
-  banner_img_height: 55
-  banner_mask_alpha: 0.35
+  banner_img: /img/banner-ame.jpg
+  banner_img_height: 52
+  banner_mask_alpha: 0.12
 tag:
-  banner_img: /img/banner.svg
-  banner_img_height: 55
-  banner_mask_alpha: 0.35
+  banner_img: /img/banner-ame.jpg
+  banner_img_height: 52
+  banner_mask_alpha: 0.12
 archive:
-  banner_img: /img/banner.svg
-  banner_img_height: 55
-  banner_mask_alpha: 0.35
+  banner_img: /img/banner-ame.jpg
+  banner_img_height: 52
+  banner_mask_alpha: 0.12
 
 # ---------------- 自定义资源 ----------------
 custom_css:

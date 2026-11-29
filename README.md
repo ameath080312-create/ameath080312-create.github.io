@@ -1,6 +1,6 @@
 # Apocalypse 的博客
 
-Hexo 7 + Fluid 主题的个人博客，深色紫黑赛博风。
+Hexo 7 + Fluid 主题的个人博客，爱弥斯「樱花白昼」浅粉白风格（也带一套深色夜间模式）。
 结构是：左栏（作者卡 / 公告卡 / 音乐卡 + 分类胶囊）、中栏文章、右栏文章目录、顶部 banner。
 
 > 现在站里只有一篇占位文章 `source/_posts/开始.md`，其余内容已清空，等你填自己的东西。
@@ -52,7 +52,7 @@ blog\
 │   ├─ links\index.md       友链页
 │   ├─ css\custom.css       ★ 自定义样式（卡片、导航、正文排版都在这）
 │   ├─ js\custom.js         公告卡关闭、音乐卡播放按钮
-│   └─ img\                 banner.svg / avatar.svg / favicon.svg
+│   └─ img\                 banner-ame.jpg / avatar-ame.png / cover-ame.jpg / favicon.svg
 └─ themes\                   没有！主题在 node_modules\hexo-theme-fluid
 ```
 
@@ -70,11 +70,11 @@ blog\
 | 顶部导航的菜单项 | `_config.fluid.yml` | `navbar.menu`，格式 `{ key, link, icon }` |
 | 导航栏标题 | `_config.fluid.yml` | `navbar.blog_title` |
 | **整套配色** | `_config.fluid.yml` | `color:` 段，深色值都是 `*_dark` 结尾 |
-| 默认深色 / 浅色 | `_config.fluid.yml` | `dark_mode.default: dark` |
+| 默认深色 / 浅色 | `_config.fluid.yml` | `dark_mode.default: light`（改 `dark` 就默认夜间） |
 | 首页大图 | `_config.fluid.yml` | `index.banner_img` + `index.banner_img_height` |
 | 文章页大图 | `_config.fluid.yml` | `post.banner_img` |
-| banner 图本身 | `source\img\banner.svg` | 换成自己的 jpg/png 后，把上面两处路径一起改 |
-| 头像 | `source\img\avatar.svg` | 同上，`about.avatar` 与左栏卡片里也要改 |
+| banner 图本身 | `source\img\banner-ame.jpg` | 换成自己的 jpg/png 后，把上面两处路径一起改 |
+| 头像 | `source\img\avatar-ame.png` | 同上，`about.avatar` 与左栏卡片里也要改 |
 | 左栏作者卡文案 | `source\_inject\post-left.ejs` | `.author-name` / `.author-desc` / `.author-social` |
 | 左栏公告 | 同上 | `.notice-text` |
 | 左栏音乐卡 | 同上 | `.music-title` / `.music-artist`；放真音乐见下文 |
@@ -89,22 +89,28 @@ blog\
 ### 配色最常动的几个键（`_config.fluid.yml` 的 `color:` 段）
 
 ```yaml
-body_bg_color_dark:  "#0a0712"   # 页面底色（深）
-board_color_dark:    "#141020"   # 卡片底色
-navbar_bg_color_dark:"#0d0917"   # 导航栏
-text_color_dark:     "#c9c3d6"   # 正文
-post_heading_color_dark: "#f1eafd"  # 标题
-post_link_color_dark:    "#c084fc"  # 链接（浅紫）
-line_color_dark:     "#2a2140"   # 分隔线
+# 浅色（默认这套）
+body_bg_color:  "#fdf6fa"   # 页面底色（奶白粉）
+board_color:    "#ffffff"   # 卡片底色
+navbar_bg_color:"#ffffff"   # 导航栏
+text_color:     "#3b2c37"   # 正文
+post_link_color:"#d9548f"   # 链接（玫粉）
+line_color:     "#f1dde8"   # 分隔线
+
+# 夜间模式（右上角月亮图标切）
+body_bg_color_dark:  "#100a14"
+board_color_dark:    "#191121"
+post_link_color_dark:"#ff8cc6"
 ```
 
-`source\css\custom.css` 顶部还有三个自己的强调色，改这里就能整体换色调：
+`source\css\custom.css` 顶部还有自己的强调色，改这里就能整体换色调：
 
 ```css
 :root {
-  --accent: #a855f7;        /* 主紫 */
-  --accent-soft: #c084fc;   /* 浅紫（链接、高亮） */
-  --accent-strong: #d946ef; /* 亮紫（渐变、hover） */
+  --accent: #ef6fa9;        /* 主粉（按钮、竖条、进度条） */
+  --accent-deep: #d9548f;   /* 深一点的粉（文字、链接） */
+  --accent-soft: #ffc2da;   /* 浅粉（渐变、描边） */
+  --accent-mint: #8fe6f2;   /* 青（点缀，呼应角色羽饰） */
 }
 ```
 
@@ -126,7 +132,7 @@ categories:
   - 分类名
 tags:
   - 标签A
-banner_img: /img/banner.svg
+banner_img: /img/banner-ame.jpg
 excerpt: 首页列表里显示的一句摘要（可省略，省略时自动截取正文）
 ---
 
