@@ -2,7 +2,7 @@
 title: 链接
 date: 2026-11-29 21:00:00
 layout: page
-banner_img: /img/banner-ame.jpg
+banner_img: /img/banner-ghost.jpg
 ---
 
 <div class="link-grid">

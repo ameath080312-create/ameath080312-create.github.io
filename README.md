@@ -52,7 +52,7 @@ blog\
 │   ├─ links\index.md       友链页
 │   ├─ css\custom.css       ★ 自定义样式（卡片、导航、正文排版都在这）
 │   ├─ js\custom.js         公告卡关闭、音乐卡播放按钮
-│   └─ img\                 banner-ame.jpg / avatar-ame.png / cover-ame.jpg / favicon.svg
+│   └─ img\                 banner-ghost.jpg / avatar-ame.png / cover-ame.jpg / favicon.svg
 └─ themes\                   没有！主题在 node_modules\hexo-theme-fluid
 ```
 
@@ -73,7 +73,7 @@ blog\
 | 默认深色 / 浅色 | `_config.fluid.yml` | `dark_mode.default: light`（改 `dark` 就默认夜间） |
 | 首页大图 | `_config.fluid.yml` | `index.banner_img` + `index.banner_img_height` |
 | 文章页大图 | `_config.fluid.yml` | `post.banner_img` |
-| banner 图本身 | `source\img\banner-ame.jpg` | 换成自己的 jpg/png 后，把上面两处路径一起改 |
+| banner 图本身 | `source\img\banner-ghost.jpg` | 换成自己的 jpg/png 后，把上面两处路径一起改 |
 | 头像 | `source\img\avatar-ame.png` | 同上，`about.avatar` 与左栏卡片里也要改 |
 | 左栏作者卡文案 | `source\_inject\post-left.ejs` | `.author-name` / `.author-desc` / `.author-social` |
 | 左栏公告 | 同上 | `.notice-text` |
@@ -132,7 +132,7 @@ categories:
   - 分类名
 tags:
   - 标签A
-banner_img: /img/banner-ame.jpg
+banner_img: /img/banner-ghost.jpg
 excerpt: 首页列表里显示的一句摘要（可省略，省略时自动截取正文）
 ---
 
