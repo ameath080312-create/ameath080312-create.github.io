@@ -1,0 +1,98 @@
+# Hexo 站点主配置
+# 完整说明：https://hexo.io/zh-cn/docs/configuration
+
+# ----------------------- 站点信息 -----------------------
+title: 热尘的博客
+subtitle: "游戏开发 · AI 爱好者"
+description: "记录 Unity / UE、图形学、算法和一些胡思乱想。"
+keywords: "Unity, UE, 游戏开发, 图形学, 算法, 笔记"
+author: 热尘
+language: zh-CN
+timezone: "Asia/Shanghai"
+
+# ----------------------- 网址 -----------------------
+# 用户站（仓库名 = 用户名.github.io）固定是这个格式，根路径就是 /
+# 本地预览时把 url 临时改回 http://localhost:4100 也行，不影响页面
+url: https://ameath080312-create.github.io
+root: /
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+
+# ----------------------- 目录 -----------------------
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# ----------------------- 写作 -----------------------
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+highlight:
+  enable: true
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  enable: false
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# ----------------------- 首页 -----------------------
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+# ----------------------- 分类 & 标签 -----------------------
+default_category: 未分类
+category_map:
+tag_map:
+
+# ----------------------- 日期 / 时间 -----------------------
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# ----------------------- 分页 -----------------------
+per_page: 10
+pagination_dir: page
+
+# ----------------------- 主题 -----------------------
+theme: fluid
+
+# ----------------------- 搜索（anzhiyu 用 local_search） -----------------------
+searchdb:
+  path: local-search.xml
+  field: post
+  content: true
+  format: html
+
+# ----------------------- 部署 -----------------------
+# 方式 A（推荐）：GitHub Actions 自动部署，见 .github/workflows/pages.yml
+# 方式 B：本地 hexo deploy（下面的 repo 地址已填好），执行
+#   node node_modules\hexo\bin\hexo clean && ... generate && ... deploy
+deploy:
+  type: git
+  repo: https://github.com/ameath080312-create/ameath080312-create.github.io.git
+  branch: main
+  message: "site update: {{ now('YYYY-MM-DD HH:mm:ss') }}"

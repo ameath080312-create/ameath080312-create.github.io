@@ -1,0 +1,50 @@
+<!-- 文章页左栏卡片：作者卡 + 公告卡 + 音乐卡 -->
+<!-- 作者卡 -->
+<div class="left-card author-card">
+  <div class="author-avatar">
+    <img src="/img/avatar.svg" alt="avatar">
+  </div>
+  <div class="author-name">热尘</div>
+  <div class="author-desc">游戏开发者 · AI 爱好者</div>
+  <div class="author-social">
+    <a href="https://github.com/" target="_blank" rel="noopener" title="GitHub"><i class="iconfont icon-github-fill"></i></a>
+    <a href="mailto:hello@example.com" title="邮箱"><i class="iconfont icon-mail-fill"></i></a>
+    <a href="/atom.xml" title="RSS"><i class="iconfont icon-rss-fill"></i></a>
+    <a href="/about/" title="关于"><i class="iconfont icon-user-fill"></i></a>
+  </div>
+</div>
+
+<!-- 公告卡 -->
+<div class="left-card notice-card">
+  <div class="card-title"><span class="bar"></span>公告</div>
+  <p class="notice-text">欢迎来到我的博客！这里记录游戏开发、图形学与 AI 的笔记，随缘更新。</p>
+  <div class="notice-foot">
+    <a class="notice-btn" href="/archives/">了解更多</a>
+    <button class="notice-close" aria-label="关闭公告">&times;</button>
+  </div>
+</div>
+
+<!-- 音乐卡（默认只有界面，音频文件放到 source/audio/ 后填到 audio 标签里即可） -->
+<div class="left-card music-card">
+  <div class="card-title"><span class="bar"></span>音乐</div>
+  <div class="music-row">
+    <div class="music-cover"><i class="iconfont icon-music"></i></div>
+    <div class="music-meta">
+      <div class="music-title">使一颗心免于哀伤</div>
+      <div class="music-artist">知更鸟 / HOYO-MiX / Chevy</div>
+    </div>
+  </div>
+  <div class="music-progress">
+    <div class="music-bar" style="width:0%"></div>
+  </div>
+  <div class="music-time"><span class="cur">00:00</span><span class="dur">03:18</span></div>
+  <div class="music-controls">
+    <button class="m-btn m-prev"><i class="iconfont icon-prev"></i></button>
+    <button class="m-btn m-play"><i class="iconfont icon-play"></i></button>
+    <button class="m-btn m-next"><i class="iconfont icon-next"></i></button>
+    <button class="m-btn m-list"><i class="iconfont icon-list"></i></button>
+  </div>
+  <!-- 想放真实音乐：把文件放 source/audio/xxx.mp3，然后取消注释
+  <audio id="bgm" src="/audio/xxx.mp3" loop></audio>
+  -->
+</div>

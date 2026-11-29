@@ -1,0 +1,137 @@
+# ============================================================
+#  anzhiyu 主题配置（覆盖层）
+#  只写需要覆盖的项，其余沿用主题默认值
+#  主题完整配置：node_modules/hexo-theme-anzhiyu/_config.yml
+# ============================================================
+
+# ---------------- 图标 / 头像 ----------------
+favicon: /img/favicon.svg
+avatar:
+  img: /img/avatar.svg
+  effect: false
+
+# ---------------- 默认深色 ----------------
+display_mode: dark
+
+# ---------------- 顶部大图 ----------------
+disable_top_img: false
+index_img: "background: url(/img/banner.svg) top / cover no-repeat"
+default_top_img: "background: url(/img/banner.svg) top / cover no-repeat"
+index_top_img_height: 520px
+
+# ---------------- 顶部导航菜单 ----------------
+menu:
+  文章:
+    归档: /archives/ || anzhiyu-icon-box-archive
+    分类: /categories/ || anzhiyu-icon-shapes
+    标签: /tags/ || anzhiyu-icon-tags
+  关于:
+    关于我: /about/ || anzhiyu-icon-paper-plane
+
+nav:
+  enable: false
+
+# ---------------- 侧边栏（三栏布局的关键） ----------------
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: left
+  card_author:
+    enable: true
+    description: "游戏开发者 · AI 爱好者，主要折腾 Unity / UE、图形学和一点点 AI。"
+    name_link: /about/
+  card_announcement:
+    enable: true
+    content: "欢迎来到我的博客！这里记录游戏开发、图形学与 AI 的笔记，随缘更新。"
+  card_recent_post:
+    enable: true
+    limit: 5
+    sort_order:
+  card_categories:
+    enable: true
+    limit: 8
+    sort_order:
+  card_tags:
+    enable: true
+    limit: 30
+    color: false
+    sort_order:
+  card_archives:
+    enable: true
+    type: monthly
+    format: MMMM YYYY
+    limit: 8
+    sort_order:
+  card_webinfo:
+    enable: true
+    post_count: true
+    last_push_date: false
+    sort_order:
+
+# ---------------- 社交图标 ----------------
+social:
+  "GitHub": https://github.com/ || anzhiyu-icon-github
+  "邮箱": mailto:hello@example.com || anzhiyu-icon-envelope
+  "RSS": /atom.xml || anzhiyu-icon-rss
+
+# ---------------- 文章页 ----------------
+toc:
+  post: true
+  page: false
+  number: true
+  expand: true
+  style_simple: false
+
+wordcount:
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+post_meta:
+  page:
+    date_type: created
+    date_format: simple
+    categories: true
+    tags: false
+    label: false
+  post:
+    date_type: both
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+    unread: false
+
+post_copyright:
+  enable: true
+  decode: false
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+index_post_content:
+  method: 3
+  length: 220
+
+# ---------------- 加载动画关闭（避免外网头像） ----------------
+preloader:
+  enable: false
+
+# ---------------- 页脚 ----------------
+footer:
+  nav:
+  owner:
+    enable: true
+    since: 2026
+  copyright:
+    enable: true
+    version: false
+  random: false
+
+# ---------------- 主题内资源用本地，第三方用公共 CDN ----------------
+CDN:
+  internal_provider: local
+  third_party_provider: cbd
+  version: true

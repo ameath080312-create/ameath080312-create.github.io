@@ -1,0 +1,274 @@
+# ============================================================
+#  Fluid 主题配置（覆盖层）
+#  说明：这里只写需要改的项，其余沿用主题默认值
+#  完整可选项见：themes/fluid/_config.yml 或 node_modules/hexo-theme-fluid/_config.yml
+# ============================================================
+
+favicon: /img/favicon.svg
+apple_touch_icon: /img/avatar.svg
+tab_title_separator: " · "
+
+# ---------------- 代码块 ----------------
+code:
+  copy_btn: true
+  language:
+    enable: true
+    default: "TEXT"
+  highlight:
+    enable: true
+    line_number: true
+    lib: "highlightjs"
+    highlightjs:
+      style: "atom-one-light"
+      style_dark: "atom-one-dark"
+
+fun_features:
+  typing:
+    enable: true
+    typeSpeed: 80
+    cursorChar: "_"
+    loop: true
+    scope: [home]
+  anchorjs:
+    enable: true
+    element: h2,h3,h4
+    placement: left
+    visible: hover
+    icon: ""
+  progressbar:
+    enable: true
+    height_px: 3
+    color: "#a855f7"
+
+# ---------------- 明暗模式 ----------------
+dark_mode:
+  enable: true
+  default: dark
+
+# ---------------- 配色 ----------------
+color:
+  body_bg_color: "#f4f1fa"
+  body_bg_color_dark: "#0a0712"
+
+  navbar_bg_color: "#120c1e"
+  navbar_bg_color_dark: "#0d0917"
+
+  navbar_text_color: "#f2ecff"
+  navbar_text_color_dark: "#e6dcff"
+
+  subtitle_color: "#ffffff"
+  subtitle_color_dark: "#f3ecff"
+
+  text_color: "#2c2438"
+  text_color_dark: "#c9c3d6"
+
+  sec_text_color: "#6f6683"
+  sec_text_color_dark: "#9a90ae"
+
+  board_color: "#ffffff"
+  board_color_dark: "#141020"
+
+  post_text_color: "#332b42"
+  post_text_color_dark: "#c6bfd4"
+
+  post_heading_color: "#1d1628"
+  post_heading_color_dark: "#f1eafd"
+
+  post_link_color: "#7c3aed"
+  post_link_color_dark: "#c084fc"
+
+  link_hover_color: "#d946ef"
+  link_hover_color_dark: "#f0abfc"
+
+  link_hover_bg_color: "#f4effc"
+  link_hover_bg_color_dark: "#221a33"
+
+  line_color: "#e8e2f2"
+  line_color_dark: "#2a2140"
+
+  scrollbar_color: "#cfc6e0"
+  scrollbar_color_dark: "#3b2f55"
+  scrollbar_hover_color: "#a998c4"
+  scrollbar_hover_color_dark: "#57437a"
+
+  button_bg_color: "#f4effc"
+  button_bg_color_dark: "#201930"
+  button_hover_bg_color: "#ece2fb"
+  button_hover_bg_color_dark: "#2c2142"
+
+# ---------------- 字体 ----------------
+font:
+  font_size: 16px
+  font_family: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif'
+  letter_spacing: 0.01em
+  code_font_size: 86%
+
+# ---------------- 导航栏 ----------------
+navbar:
+  blog_title: "热尘的博客"
+  ground_glass:
+    enable: true
+    px: 6
+    alpha: 0.55
+  menu:
+    - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
+    - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
+    - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill" }
+    - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill" }
+    - { key: "about", link: "/about/", icon: "iconfont icon-user-fill" }
+    - { key: "links", link: "/links/", icon: "iconfont icon-link-fill" }
+
+# ---------------- 搜索 ----------------
+search:
+  enable: true
+  path: /local-search.xml
+  generate_path: /local-search.xml
+  field: post
+  content: true
+
+# ---------------- 头图 ----------------
+banner:
+  random_img: false
+  parallax: true
+  width_height_ratio: 1.2
+
+scroll_down_arrow:
+  enable: true
+  banner_height_limit: 80
+
+scroll_top_arrow:
+  enable: true
+
+# ---------------- 页脚 ----------------
+footer:
+  content: '
+    <span>© 2026 热尘 · 用 Hexo 与 Fluid 搭建</span>
+  '
+  statistics:
+    enable: false
+
+# ---------------- 首页 ----------------
+index:
+  banner_img: /img/banner.svg
+  banner_img_height: 100
+  banner_mask_alpha: 0.28
+  slogan:
+    enable: true
+    text: "记录 · 游戏开发 / 图形学 / AI"
+    api:
+      enable: false
+      url: ""
+      method: "GET"
+      headers: {}
+      keys: []
+  auto_excerpt:
+    enable: true
+  post_url_target: _self
+  post_meta:
+    date: true
+    category: true
+    tag: true
+  post_sticky:
+    enable: true
+    icon: "iconfont icon-top"
+
+# ---------------- 文章页 ----------------
+post:
+  banner_img: /img/banner.svg
+  banner_img_height: 68
+  banner_mask_alpha: 0.3
+  default_index_img:
+  meta:
+    author:
+      enable: false
+    date:
+      enable: true
+      format: "YYYY-MM-DD"
+    wordcount:
+      enable: true
+    min2read:
+      enable: true
+      awl: 2
+      wpm: 60
+    views:
+      enable: false
+  updated:
+    enable: true
+    date_format: "YYYY-MM-DD"
+    relative: false
+    note_class: info
+  category_bar:
+    enable: true
+    specific: false
+    placement: left
+    post_order_by: "-date"
+    post_limit: 6
+  toc:
+    enable: true
+    expand_all: true
+    placement: right
+    headingSelector: "h1,h2,h3,h4"
+    collapseDepth: 2
+  copyright:
+    enable: true
+    license: "BY-NC-SA"
+    author:
+      enable: true
+    post_date:
+      enable: true
+      format: "YYYY-MM-DD"
+    update_date:
+      enable: true
+      format: "YYYY-MM-DD"
+  prev_next:
+    enable: true
+  image_caption:
+    enable: true
+  image_zoom:
+    enable: true
+    img_url_replace: ["", ""]
+  math:
+    enable: false
+    specific: true
+    engine: mathjax
+  mermaid:
+    enable: false
+    specific: true
+
+# ---------------- 关于页 ----------------
+about:
+  banner_img: /img/banner.svg
+  banner_img_height: 60
+  banner_mask_alpha: 0.3
+  avatar: /img/avatar.svg
+  name: "热尘"
+  intro: "游戏开发者 / AI 爱好者"
+  icons:
+    - { class: "iconfont icon-github-fill", link: "https://github.com/", color: "#ffffff", hover_color: "#c084fc" }
+    - { class: "iconfont icon-mail-fill", link: "mailto:hello@example.com", color: "#ffffff", hover_color: "#c084fc" }
+    - { class: "iconfont icon-rss-fill", link: "/atom.xml", color: "#ffffff", hover_color: "#c084fc" }
+
+# ---------------- 分类 / 标签 / 归档页 ----------------
+category:
+  banner_img: /img/banner.svg
+  banner_img_height: 55
+  banner_mask_alpha: 0.35
+tag:
+  banner_img: /img/banner.svg
+  banner_img_height: 55
+  banner_mask_alpha: 0.35
+archive:
+  banner_img: /img/banner.svg
+  banner_img_height: 55
+  banner_mask_alpha: 0.35
+
+# ---------------- 自定义资源 ----------------
+custom_css:
+  - /css/custom.css
+custom_js:
+  - /js/custom.js
+
+# ---------------- 评论 ----------------
+post_comments:
+  enable: false
+  type: ""
