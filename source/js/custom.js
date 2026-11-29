@@ -255,3 +255,26 @@
     boot();
   }
 })();
+
+/* ===== 只有一篇文章时，首页直接进文章页 ===== */
+(function () {
+  function boot() {
+    var path = location.pathname;
+    if (path !== '/' && path !== '/index.html') return;
+
+    var cards = document.querySelectorAll('.index-card');
+    if (cards.length !== 1) return;
+
+    var link = cards[0].querySelector('a[href]');
+    if (!link || !link.href) return;
+    if (link.href.indexOf(location.origin) !== 0) return;
+
+    location.replace(link.href);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
