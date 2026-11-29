@@ -895,7 +895,7 @@ footer a:hover {
 @media (min-width: 992px) {
   /* 整块三栏：限宽 + 居中（.nomargin-x 用了 !important，只能在外层容器上居中） */
   .container-fluid.nopadding-x {
-    max-width: 1240px;
+    max-width: 1460px;
     margin-left: auto !important;
     margin-right: auto !important;
   }
@@ -905,13 +905,13 @@ footer a:hover {
     display: flex;
     flex-wrap: nowrap;
     justify-content: center;
-    gap: 22px;
+    gap: 24px;
   }
 
   .container-fluid.nopadding-x > .row.nomargin-x > .side-col {
-    flex: 0 0 226px;
-    width: 226px;
-    max-width: 226px;
+    flex: 0 0 214px;
+    width: 214px;
+    max-width: 214px;
     padding-left: 0;
     padding-right: 0;
   }
