@@ -935,3 +935,216 @@ footer a:hover {
     padding-right: 1rem;
   }
 }
+
+/* ============================================================
+   排版放大 + 导航悬浮条（2026-11-30）
+   ============================================================ */
+
+/* ---------- 导航：悬浮圆角条 ---------- */
+@media (min-width: 992px) {
+  #navbar.navbar {
+    top: 14px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    width: min(1320px, calc(100% - 32px));
+    height: 68px;
+    padding: 0 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(241, 221, 232, .95);
+    background: rgba(255, 255, 255, .76) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: 0 14px 38px rgba(196, 132, 165, .16);
+  }
+
+  [data-user-color-scheme="dark"] #navbar.navbar {
+    background: rgba(21, 14, 27, .74) !important;
+    border-color: rgba(60, 42, 74, .90);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, .45);
+  }
+
+  #navbar .container {
+    max-width: none;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  #navbar .navbar-brand strong {
+    font-size: 19px;
+    letter-spacing: .06em;
+  }
+
+  #navbar .navbar-brand {
+    padding: 0 14px 0 4px;
+  }
+
+  #navbar .navbar-nav {
+    gap: 2px;
+  }
+
+  #navbar .nav-link {
+    font-size: 15.5px !important;
+    padding: 9px 16px !important;
+    border-radius: 12px !important;
+    letter-spacing: .02em;
+    color: #5d4a56;
+  }
+
+  #navbar .nav-link:hover {
+    background: rgba(239, 111, 169, .10) !important;
+    color: var(--accent) !important;
+  }
+
+  #navbar .nav-link.active,
+  #navbar .nav-item.active > .nav-link {
+    background: rgba(239, 111, 169, .13) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+
+  #navbar .navbar-toggler {
+    border: 0;
+  }
+
+  #navbar .search-form .form-control,
+  #navbar form input[type="text"] {
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(253, 241, 246, .92);
+    border: 1px solid rgba(241, 221, 232, .95);
+    font-size: 14px;
+    padding: 0 18px;
+    box-shadow: none;
+  }
+}
+
+/* ---------- 正文放大 ---------- */
+body {
+  font-size: 16px;
+}
+
+.markdown-body {
+  font-size: 17px;
+  line-height: 2.06;
+}
+
+.markdown-body p {
+  margin-bottom: 1.15em;
+}
+
+.markdown-body h2 {
+  font-size: 26px;
+  margin: 42px 0 18px;
+  letter-spacing: .01em;
+}
+
+.markdown-body h3 {
+  font-size: 20.5px;
+  margin-top: 34px;
+  margin-bottom: 12px;
+}
+
+.markdown-body h4 {
+  font-size: 18px;
+}
+
+.markdown-body li {
+  margin: .35em 0;
+}
+
+.markdown-body blockquote {
+  font-size: 16.5px;
+  padding: 16px 22px;
+  margin: 20px 0;
+}
+
+/* 文章卡片内边距更舒展 */
+#board > article.post-content {
+  padding: 46px 54px 56px;
+}
+
+@media (max-width: 991.98px) {
+  #board > article.post-content {
+    padding: 26px 22px 34px;
+  }
+}
+
+/* 文章页头图标题 */
+#banner .banner-text .h2 {
+  font-size: 3rem;
+  line-height: 1.3;
+}
+
+#banner #subtitle {
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* ---------- 列表卡片（首页 / 归档）放大 ---------- */
+.index-card .index-info h2,
+.index-card .index-info h1 {
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.index-card .index-info .content {
+  font-size: 15.5px;
+  line-height: 1.9;
+}
+
+.index-card .index-info .meta {
+  font-size: 13.5px;
+}
+
+/* ---------- 目录 / 分类 / 元信息 ---------- */
+#toc {
+  padding: 22px 22px 26px;
+}
+
+#toc .toc-header {
+  font-size: 16px;
+  padding-bottom: 12px;
+}
+
+#toc .toc-body a {
+  font-size: 14.5px;
+  padding: 6px 0 6px 12px;
+  line-height: 1.6;
+}
+
+.category-bar .category-list .category-item {
+  font-size: 14px;
+  padding: 7px 18px;
+}
+
+.post-metas,
+.post-metas .post-meta {
+  font-size: 14px;
+}
+
+/* 左栏卡片文字略微放大 */
+.left-card .card-title {
+  font-size: 16px;
+}
+
+.author-card .author-name {
+  font-size: 18px;
+}
+
+.author-card .author-desc {
+  font-size: 13.5px;
+}
+
+.notice-card .notice-text {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.music-card .music-title {
+  font-size: 14px;
+}
+
+.music-card .music-artist {
+  font-size: 12.5px;
+}
