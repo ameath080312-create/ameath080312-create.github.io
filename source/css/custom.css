@@ -883,3 +883,50 @@ footer a:hover {
 @media (max-width: 720px) {
   #pet-ghost { width: 68px; }
 }
+
+/* ---------- 文章页头图上不要日期 / 字数 ---------- */
+#banner .banner-text .mt-1,
+#banner .banner-text .mt-3,
+#banner .banner-text .post-meta {
+  display: none !important;
+}
+
+/* ---------- 三栏收紧：两侧小卡贴住中栏 ---------- */
+@media (min-width: 992px) {
+  .container-fluid.nopadding-x > .row.nomargin-x {
+    max-width: min(1240px, calc(100% - 40px));
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .container-fluid.nopadding-x > .row.nomargin-x > .side-col {
+    flex: 0 0 228px;
+    width: 228px;
+    max-width: 228px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .container-fluid.nopadding-x > .row.nomargin-x > .col-lg-8 {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .container-fluid.nopadding-x .side-col aside.sidebar {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  .container-fluid.nopadding-x #board-ctn {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
