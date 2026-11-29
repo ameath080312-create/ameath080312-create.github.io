@@ -5,7 +5,7 @@
 # ============================================================
 
 favicon: /img/favicon.svg
-apple_touch_icon: /img/avatar-ame.png
+apple_touch_icon: /img/avatar-pet.png
 tab_title_separator: " · "
 
 # ---------------- 代码块 ----------------
@@ -149,12 +149,12 @@ footer:
 
 # ---------------- 首页 ----------------
 index:
-  banner_img: /img/banner-ghost.jpg
+  banner_img: /img/banner-new.jpg
   banner_img_height: 62
   banner_mask_alpha: 0.12
   slogan:
     enable: true
-    text: "记录一些想法与笔记"
+    text: "Bon Voyage"
     api:
       enable: false
       url: ""
@@ -174,7 +174,7 @@ index:
 
 # ---------------- 文章页 ----------------
 post:
-  banner_img: /img/banner-ghost.jpg
+  banner_img: /img/banner-new.jpg
   banner_img_height: 60
   banner_mask_alpha: 0.12
   default_index_img:
@@ -237,7 +237,7 @@ post:
 
 # ---------------- 关于页 ----------------
 about:
-  banner_img: /img/banner-ghost.jpg
+  banner_img: /img/banner-new.jpg
   banner_img_height: 58
   banner_mask_alpha: 0.12
   avatar: /img/avatar-ame.png
@@ -250,15 +250,15 @@ about:
 
 # ---------------- 分类 / 标签 / 归档页 ----------------
 category:
-  banner_img: /img/banner-ghost.jpg
+  banner_img: /img/banner-new.jpg
   banner_img_height: 52
   banner_mask_alpha: 0.12
 tag:
-  banner_img: /img/banner-ghost.jpg
+  banner_img: /img/banner-new.jpg
   banner_img_height: 52
   banner_mask_alpha: 0.12
 archive:
-  banner_img: /img/banner-ghost.jpg
+  banner_img: /img/banner-new.jpg
   banner_img_height: 52
   banner_mask_alpha: 0.12
 

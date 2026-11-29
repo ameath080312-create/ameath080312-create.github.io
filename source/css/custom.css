@@ -717,77 +717,169 @@ footer a:hover {
 /* ---------- banner bottom arrow ---------- */
 .scroll-down i, #scroll-down i, .scroll-down span { color: #d9548f !important; opacity: .8; }
 [data-user-color-scheme="dark"] .scroll-down i, [data-user-color-scheme="dark"] #scroll-down i { color: #ffb3d6 !important; }
-/* ---------- banner: electronic ghost light strips ---------- */
-#banner .full-bg-img::after { content: none !important; }
+/* ---------- banner ---------- */
+#banner .full-bg-img { background-position: center 40%; }
 
 #banner .mask {
   position: relative;
   z-index: 2;
-  background-color: transparent !important;
-  background-image: linear-gradient(180deg, rgba(253, 246, 250, .70) 0%, rgba(253, 246, 250, .26) 46%, rgba(253, 246, 250, .92) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(253, 246, 250, .26) 0%, rgba(253, 246, 250, .02) 40%, rgba(253, 246, 250, .58) 100%) !important;
 }
 
 [data-user-color-scheme="dark"] #banner .mask {
-  background-image: linear-gradient(180deg, rgba(16, 10, 20, .62) 0%, rgba(16, 10, 20, .30) 46%, rgba(16, 10, 20, .95) 100%) !important;
+  background-image: linear-gradient(180deg, rgba(16, 10, 20, .40) 0%, rgba(16, 10, 20, .06) 40%, rgba(16, 10, 20, .74) 100%) !important;
 }
 
-#banner .full-bg-img::before {
-  content: "";
-  position: absolute;
-  inset: -14% -6%;
-  z-index: 1;
+#banner .banner-text .h2,
+#banner .banner-text .h3,
+#banner .banner-text #subtitle {
+  color: #fff !important;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, .60),
+    0 0 16px rgba(233, 120, 172, .80),
+    0 0 44px rgba(233, 120, 172, .58),
+    0 8px 24px rgba(150, 64, 112, .45);
+}
+
+#banner .banner-text #subtitle {
+  font-weight: 400;
+  letter-spacing: .22em;
+}
+
+/* ---------- full page data rain ---------- */
+#ghost-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  mix-blend-mode: normal;
-  background-image:
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0) 0 78px, rgba(255, 90, 170, .50) 78px 81px, rgba(255, 255, 255, 0) 81px 96px),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0) 0 146px, rgba(60, 200, 230, .42) 146px 148px, rgba(255, 255, 255, 0) 148px 168px),
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0) 0 208px, rgba(255, 178, 76, .38) 208px 210px, rgba(255, 255, 255, 0) 210px 232px);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .45) 55%, rgba(0, 0, 0, .08));
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .95), rgba(0, 0, 0, .45) 55%, rgba(0, 0, 0, .08));
-  filter: drop-shadow(0 0 7px rgba(255, 140, 200, .55));
-  animation: stripDrift 13s linear infinite, ghostPulse 5.5s ease-in-out infinite alternate;
 }
 
-#banner .mask::before {
+#ghost-rain i {
+  position: absolute;
+  top: -32vh;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--c) 55%, transparent);
+  box-shadow: 0 0 7px var(--c);
+  animation: rainFall var(--dur) linear var(--delay) infinite;
+}
+
+@keyframes rainFall {
+  from { transform: translateY(0); }
+  to { transform: translateY(150vh); }
+}
+
+#banner, #board, #footer { position: relative; z-index: 1; }
+
+/* ---------- pet: ghost flash ---------- */
+#pet-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 92px;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 9px rgba(130, 205, 255, .55)) drop-shadow(0 0 26px rgba(255, 120, 190, .30));
+  will-change: opacity, clip-path, filter;
+}
+
+#pet-ghost img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(2px 0 0 rgba(255, 90, 170, .38)) drop-shadow(-2px 0 0 rgba(96, 212, 255, .38));
+}
+
+#pet-ghost::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(circle, rgba(255, 120, 180, .85) 0 1.2px, transparent 1.8px),
-    radial-gradient(circle, rgba(255, 180, 215, .90) 0 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(150, 235, 250, .90) 0 1px, transparent 1.6px);
-  background-size: 160px 120px, 210px 160px, 260px 190px;
-  background-position: 0 0, 40px 60px, 90px 20px;
-  opacity: .5;
-  animation: ghostTwinkle 4.4s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+  opacity: .45;
+  background: repeating-linear-gradient(0deg, rgba(160, 230, 255, .22) 0 1px, transparent 1px 3px);
 }
 
-@keyframes stripDrift {
-  from { transform: translateY(0); }
-  to { transform: translateY(-66px); }
+@keyframes ghostIn {
+  0% { opacity: 0; clip-path: inset(48% 0 48% 0); filter: blur(5px) brightness(1.7); }
+  12% { opacity: .8; clip-path: inset(34% 0 40% 0); filter: blur(1px) brightness(1.5); }
+  20% { opacity: .12; clip-path: inset(8% 0 72% 0); }
+  32% { opacity: .95; clip-path: inset(26% 0 44% 0); filter: blur(0) brightness(1.2); }
+  44% { opacity: .35; clip-path: inset(0 0 10% 0); }
+  58% { opacity: 1; clip-path: inset(0); }
+  70% { opacity: .55; }
+  82% { opacity: 1; }
+  100% { opacity: 1; clip-path: inset(0); filter: blur(0) brightness(1); }
 }
 
-@keyframes ghostPulse {
-  0% { opacity: .55; }
-  55% { opacity: 1; }
-  100% { opacity: .7; }
+@keyframes ghostOut {
+  0% { opacity: 1; clip-path: inset(0); filter: blur(0) brightness(1); }
+  18% { opacity: .55; clip-path: inset(28% 0 30% 0); filter: blur(1px) brightness(1.5); }
+  34% { opacity: .9; clip-path: inset(6% 0 56% 0); }
+  52% { opacity: .18; filter: blur(1.5px) brightness(1.7); }
+  70% { opacity: .7; clip-path: inset(20% 0 20% 0); }
+  100% { opacity: 0; clip-path: inset(46% 0 46% 0); filter: blur(4px) brightness(1.9); }
 }
 
-@keyframes ghostTwinkle {
-  0% { opacity: .22; }
-  45% { opacity: .58; }
-  100% { opacity: .34; }
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
-#navbar::after {
+@keyframes petJitter {
+  0%, 84%, 100% { transform: translate(0, 0); }
+  86% { transform: translate(-1.5px, 1px); }
+  88% { transform: translate(1.5px, -1px); }
+  90% { transform: translate(-1px, 0); }
+}
+
+#pet-ghost.in { animation: ghostIn .95s steps(1, end) both, ghostFloat 3.6s ease-in-out infinite; }
+#pet-ghost.in img { animation: petJitter 2.8s steps(1, end) infinite; }
+#pet-ghost.out { animation: ghostOut .8s steps(1, end) both; }
+#pet-ghost.live { pointer-events: auto; }
+
+#pet-ghost .bubble {
+  position: absolute;
+  left: 100%;
+  bottom: 56%;
+  margin-left: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line, #f1dde8);
+  color: #6b5261;
+  box-shadow: 0 10px 24px rgba(214, 140, 175, .22);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: .26s;
+  pointer-events: none;
+}
+
+#pet-ghost .bubble::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 140, 200, .75), rgba(130, 235, 250, .65), transparent);
-  opacity: .85;
+  left: -5px;
+  bottom: 12px;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border-left: 1px solid var(--line, #f1dde8);
+  border-bottom: 1px solid var(--line, #f1dde8);
+  transform: rotate(45deg);
+}
+
+#pet-ghost.show .bubble { opacity: 1; transform: translateX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  #pet-ghost.in { animation: ghostIn .3s linear both; }
+  #pet-ghost.in img { animation: none; }
+}
+
+@media (max-width: 720px) {
+  #pet-ghost { width: 68px; }
 }

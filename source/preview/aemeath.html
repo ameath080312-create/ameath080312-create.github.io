@@ -1,0 +1,458 @@
+---
+layout: false
+title: Bon Voyage
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apocalypse · Bon Voyage</title>
+<style>
+  :root{
+    --bg:#fdf6fa;
+    --board:#ffffff;
+    --ink:#3b2c37;
+    --ink-2:#6f5a66;
+    --ink-3:#9b8794;
+    --line:#f1dde8;
+    --accent:#ef6fa9;
+    --accent-2:#c9558f;
+    --accent-soft:#ffd9e8;
+    --mint:#8fd4ea;
+    --radius:18px;
+    --shadow:0 12px 34px rgba(214,140,175,.16);
+    --maxw:1320px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    background-image:
+      radial-gradient(760px 420px at 8% -6%, #ffe6f1 0%, transparent 62%),
+      radial-gradient(700px 400px at 96% 2%, #e2f6fc 0%, transparent 60%),
+      radial-gradient(900px 520px at 50% 104%, #fff0f6 0%, transparent 66%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- 雨 ---------- */
+  #rain{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  #rain i{
+    position:absolute; top:0; display:block;
+    width:1.8px; height:var(--h); border-radius:2px;
+    background:linear-gradient(180deg,transparent,var(--c) 26%,#fff 55%,var(--c) 84%,transparent);
+    box-shadow:0 0 10px -3px var(--c);
+    opacity:0; will-change:transform,opacity;
+    animation:fall var(--dur) linear infinite; animation-delay:var(--d);
+  }
+  @keyframes fall{
+    0%{opacity:0; transform:translateY(-8vh)}
+    10%{opacity:.55}
+    55%{opacity:.26}
+    86%{opacity:.45}
+    100%{opacity:0; transform:translateY(110vh)}
+  }
+  @media (prefers-reduced-motion: reduce){ #rain i{animation:none; opacity:.3} }
+
+  /* ---------- 导航 ---------- */
+  nav{
+    position:sticky; top:0; z-index:30;
+    background:rgba(255,255,255,.84);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:var(--maxw); margin:0 auto; padding:0 26px; height:64px; display:flex; align-items:center; gap:26px}
+  .brand{font-weight:800; font-size:19px; letter-spacing:.04em; color:var(--accent-2); text-decoration:none; white-space:nowrap}
+  .brand em{font-style:normal; color:var(--ink-3); font-weight:400; font-size:11px; letter-spacing:.2em; margin-left:9px}
+  .menu{display:flex; gap:4px; margin-left:auto; list-style:none; padding:0; margin-block:0}
+  .menu a{color:var(--ink-2); text-decoration:none; font-size:13.5px; padding:7px 12px; border-radius:9px; transition:.22s}
+  .menu a:hover{color:var(--accent-2); background:#fdf0f6}
+  .menu a.on{color:var(--accent-2); background:#fdf0f6; font-weight:600}
+  .nav-ico{display:flex; gap:6px; color:var(--ink-3); font-size:15px}
+  .nav-ico span{width:30px; height:30px; display:grid; place-items:center; border-radius:9px; border:1px solid transparent; cursor:pointer}
+  .nav-ico span:hover{color:var(--accent); border-color:var(--line); background:#fff}
+
+  /* ---------- 头图 ---------- */
+  .hero{
+    position:relative; z-index:1; width:100%;
+    background:linear-gradient(180deg,#fdf6fa 0%,#f8edf4 100%);
+    display:flex; justify-content:center; overflow:hidden;
+  }
+  .hero-img{display:block; width:100%; max-width:1280px; height:auto}
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(253,246,250,.42) 0%, rgba(253,246,250,.05) 38%, rgba(253,246,250,.72) 100%);
+  }
+  .hero .txt{position:absolute; inset:0; z-index:2; display:grid; place-content:center; text-align:center; padding:0 20px}
+  .hero h1{
+    margin:0; font-size:clamp(34px,4.6vw,58px); font-weight:700; letter-spacing:.08em;
+    color:#4a2b3d;
+    text-shadow:0 2px 22px rgba(255,255,255,.98), 0 0 44px rgba(255,255,255,.85), 0 10px 40px rgba(120,60,95,.18);
+  }
+  .hero p{
+    margin:14px 0 0; font-size:12.5px; letter-spacing:.42em; color:#6b4a5d;
+    text-shadow:0 1px 14px rgba(255,255,255,.95);
+  }
+
+  /* ---------- 三栏 ---------- */
+  .layout{
+    position:relative; z-index:1;
+    max-width:var(--maxw); margin:0 auto; padding:26px 26px 70px;
+    display:grid; grid-template-columns:248px minmax(0,1fr) 222px; gap:20px; align-items:start;
+  }
+  .card{
+    background:var(--board); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); position:relative;
+  }
+
+  .left{display:flex; flex-direction:column; gap:16px}
+  .hd{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; letter-spacing:.04em; padding:15px 16px 0}
+  .hd i{width:3px; height:13px; border-radius:2px; background:linear-gradient(180deg,var(--accent),var(--mint))}
+  .author{padding:22px 18px 20px; text-align:center}
+  .author .ava{
+    width:92px; height:92px; margin:0 auto; border-radius:50%; padding:3px;
+    background:conic-gradient(from 210deg,#ffb6d5,#cdf3fb,#ffe6b8,#ffb6d5);
+  }
+  .author .ava img{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:3px solid #fff}
+  .author h3{margin:12px 0 2px; font-size:16.5px; letter-spacing:.04em}
+  .author .desc{font-size:12.5px; color:var(--ink-3)}
+  .soc{display:flex; justify-content:center; gap:9px; margin-top:14px}
+  .soc a{width:29px; height:29px; border-radius:50%; display:grid; place-items:center;
+    font-size:12px; color:var(--accent-2); text-decoration:none; background:#fdf0f6; border:1px solid #f7dbe8; transition:.22s}
+  .soc a:hover{background:var(--accent); color:#fff; border-color:var(--accent); transform:translateY(-2px)}
+
+  .notice{padding-bottom:15px}
+  .notice p{margin:10px 16px 13px; font-size:12.5px; color:var(--ink-2); line-height:1.85}
+  .notice .row{display:flex; align-items:center; gap:8px; padding:0 16px}
+  .btn{font-size:12px; padding:6px 14px; border-radius:8px; border:0; cursor:pointer; color:#fff; font-weight:600;
+    background:linear-gradient(92deg,var(--accent),#f78bb8); box-shadow:0 8px 18px -10px var(--accent)}
+  .notice .x{margin-left:auto; color:var(--ink-3); cursor:pointer; font-size:15px; line-height:1}
+
+  .music{padding-bottom:16px}
+  .mrow{display:flex; gap:11px; align-items:center; padding:12px 16px 6px}
+  .mrow img{width:54px; height:54px; border-radius:10px; object-fit:cover; border:1px solid var(--line)}
+  .mt{font-size:13px; font-weight:600}
+  .ma{font-size:11px; color:var(--ink-3); margin-top:2px}
+  .prog{margin:6px 16px 0; height:3px; border-radius:3px; background:#f7e6ee; overflow:hidden}
+  .prog span{display:block; height:100%; width:36%; background:linear-gradient(90deg,var(--accent),var(--mint))}
+  .mtime{display:flex; justify-content:space-between; margin:6px 16px 0; font-size:10.5px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+  .mctl{display:flex; justify-content:center; align-items:center; gap:15px; margin-top:10px; color:var(--ink-2)}
+  .mctl span{cursor:pointer; font-size:14px}
+  .mctl .play{width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#fff;
+    background:linear-gradient(92deg,var(--accent),#f78bb8); box-shadow:0 8px 20px -8px var(--accent)}
+
+  .center{display:flex; flex-direction:column; gap:16px}
+  .cats{display:flex; flex-wrap:wrap; gap:8px; padding:13px 16px; align-items:center}
+  .cats a{font-size:12.5px; padding:6px 13px; border-radius:999px; text-decoration:none; color:var(--ink-2);
+    background:#fdf3f8; border:1px solid #f7e2ec; transition:.22s}
+  .cats a:hover{color:var(--accent-2); border-color:#f5c8dc}
+  .cats a.on{color:#fff; font-weight:600; background:linear-gradient(92deg,var(--accent),#f78bb8); border-color:transparent; box-shadow:0 8px 18px -10px var(--accent)}
+  .cats a em{font-style:normal; opacity:.6; margin-left:5px; font-size:11px}
+
+  .post{padding:26px 30px 32px}
+  .meta{display:flex; gap:16px; font-size:12px; color:var(--ink-3); align-items:center}
+  .post h2{margin:10px 0 6px; font-size:28px; letter-spacing:.02em}
+  .chips{display:flex; gap:8px; margin:10px 0 2px}
+  .chips span{font-size:11.5px; padding:3px 10px; border-radius:7px; color:var(--accent-2); background:#fdf0f6; border:1px solid #f8dce8}
+  .post h3{margin:26px 0 10px; font-size:18px; letter-spacing:.03em; display:flex; align-items:center; gap:9px}
+  .post h3::before{content:""; width:3px; height:17px; border-radius:2px; background:linear-gradient(180deg,var(--accent),var(--mint))}
+  .post p{margin:10px 0; color:#4a3a45; font-size:14.5px; line-height:2}
+  .post p b{color:var(--accent-2)}
+  .quote{margin:16px 0; padding:12px 16px; border-left:2px solid var(--accent-soft); border-radius:0 10px 10px 0;
+    background:#fdf4f8; color:var(--ink-2); font-size:13.5px}
+
+  .toc{padding:14px 14px 16px; position:sticky; top:84px}
+  .toc ol{list-style:none; margin:8px 0 0; padding:0; font-size:13px}
+  .toc li{margin:2px 0}
+  .toc a{display:block; padding:6px 10px; border-radius:8px; color:var(--ink-2); text-decoration:none; border-left:2px solid transparent}
+  .toc a:hover{color:var(--accent-2); background:#fdf5f9}
+  .toc a.on{color:var(--accent-2); font-weight:600; background:#fdf0f6; border-left-color:var(--accent)}
+  .toc a b{font-weight:400; opacity:.55; margin-right:7px; font-variant-numeric:tabular-nums}
+  .toc a.sub{padding-left:24px; font-size:12.5px; color:var(--ink-3)}
+
+  /* ---------- 桌宠（幽灵闪现） ---------- */
+  #pet{
+    position:fixed; left:0; top:0; z-index:60; width:92px;
+    opacity:0; pointer-events:none; user-select:none;
+    filter:drop-shadow(0 0 9px rgba(130,205,255,.55)) drop-shadow(0 0 26px rgba(255,120,190,.30));
+    will-change:opacity, clip-path, filter;
+  }
+  #pet img{
+    display:block; width:100%;
+    filter:drop-shadow(2px 0 0 rgba(255,90,170,.38)) drop-shadow(-2px 0 0 rgba(96,212,255,.38));
+  }
+  #pet::after{
+    content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.45;
+    background:repeating-linear-gradient(0deg, rgba(160,230,255,.22) 0 1px, transparent 1px 3px);
+  }
+  @keyframes ghostIn{
+    0%{opacity:0; clip-path:inset(48% 0 48% 0); filter:blur(5px) brightness(1.7)}
+    12%{opacity:.8; clip-path:inset(34% 0 40% 0); filter:blur(1px) brightness(1.5)}
+    20%{opacity:.12; clip-path:inset(8% 0 72% 0)}
+    32%{opacity:.95; clip-path:inset(26% 0 44% 0); filter:blur(0) brightness(1.2)}
+    44%{opacity:.35; clip-path:inset(0 0 10% 0)}
+    58%{opacity:1; clip-path:inset(0)}
+    70%{opacity:.55}
+    82%{opacity:1}
+    100%{opacity:1; clip-path:inset(0); filter:blur(0) brightness(1)}
+  }
+  @keyframes ghostOut{
+    0%{opacity:1; clip-path:inset(0); filter:blur(0) brightness(1)}
+    18%{opacity:.55; clip-path:inset(28% 0 30% 0); filter:blur(1px) brightness(1.5)}
+    34%{opacity:.9; clip-path:inset(6% 0 56% 0)}
+    52%{opacity:.18; filter:blur(1.5px) brightness(1.7)}
+    70%{opacity:.7; clip-path:inset(20% 0 20% 0)}
+    100%{opacity:0; clip-path:inset(46% 0 46% 0); filter:blur(4px) brightness(1.9)}
+  }
+  @keyframes ghostFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+  }
+  @keyframes petJitter{
+    0%,84%,100%{transform:translate(0,0)}
+    86%{transform:translate(-1.5px,1px)}
+    88%{transform:translate(1.5px,-1px)}
+    90%{transform:translate(-1px,0)}
+  }
+  #pet.in{animation:ghostIn .95s steps(1,end) both, ghostFloat 3.6s ease-in-out infinite}
+  #pet.in img{animation:petJitter 2.8s steps(1,end) infinite}
+  #pet.out{animation:ghostOut .8s steps(1,end) both}
+  #pet.live{pointer-events:auto}
+  #pet .bubble{
+    position:absolute; left:100%; bottom:56%; margin-left:10px; white-space:nowrap;
+    font-size:12px; line-height:1.6; padding:7px 12px; border-radius:12px;
+    background:#fff; border:1px solid var(--line); color:var(--ink-2);
+    box-shadow:0 10px 24px rgba(214,140,175,.22);
+    opacity:0; transform:translateX(-6px); transition:.26s; pointer-events:none;
+  }
+  #pet .bubble::before{
+    content:""; position:absolute; left:-5px; bottom:12px; width:9px; height:9px;
+    background:#fff; border-left:1px solid var(--line); border-bottom:1px solid var(--line);
+    transform:rotate(45deg);
+  }
+  #pet.show .bubble{opacity:1; transform:translateX(0)}
+  @media (prefers-reduced-motion: reduce){
+    #pet.in{animation:ghostIn .3s linear both}
+    #pet.in img{animation:none}
+  }
+  footer{position:relative; z-index:1; border-top:1px solid var(--line); padding:24px 0 30px; text-align:center; font-size:12.5px; color:var(--ink-3)}
+
+  @media (max-width:1120px){
+    .layout{grid-template-columns:1fr}
+    .toc{position:static; order:3}
+    .left{flex-direction:row; flex-wrap:wrap}
+    .left > .card{flex:1 1 240px}
+  }
+  @media (max-width:720px){
+    .nav-in{padding:0 14px; gap:12px}
+    .menu{display:none}
+    .layout{padding:16px 14px 50px}
+    .hero{height:clamp(220px,32vh,320px)}
+  }
+</style>
+</head>
+<body>
+
+<div id="rain" aria-hidden="true"></div>
+
+<div id="pet" aria-hidden="true">
+  <img src="img/avatar-pet.png" alt="">
+  <div class="bubble">有什么需要帮助的吗？</div>
+</div>
+</div>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#">Apocalypse<em>BON VOYAGE</em></a>
+    <ul class="menu">
+      <li><a href="#" class="on">首页</a></li>
+      <li><a href="#">归档</a></li>
+      <li><a href="#">分类</a></li>
+      <li><a href="#">标签</a></li>
+      <li><a href="#">关于</a></li>
+      <li><a href="#">友链</a></li>
+    </ul>
+    <div class="nav-ico"><span>⌕</span><span>☾</span></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="hero-img" src="img/banner-new.jpg" alt="Bon Voyage">
+  <div class="txt">
+    <h1>Bon Voyage</h1>
+    <p>APOCALYPSE&nbsp;·&nbsp;BLOG</p>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="left">
+    <div class="card author">
+      <h3>Apocalypse</h3>
+      <div class="desc">一句话介绍自己</div>
+      <div class="soc"><a href="#">✦</a><a href="#">✉</a><a href="#">◎</a><a href="#">⚙</a></div>
+    </div>
+
+    <div class="card notice">
+      <div class="hd"><i></i>公告</div>
+      <p>这里写公告：更新通知、留言须知。关掉后浏览器会记一整天。</p>
+      <div class="row"><button class="btn">了解更多</button><span class="x">×</span></div>
+    </div>
+
+    <div class="card music">
+      <div class="hd"><i></i>音乐</div>
+      <div class="mrow">
+        <img src="img/cover.jpg" alt="封面">
+        <div><div class="mt">歌名</div><div class="ma">歌手 / 专辑</div></div>
+      </div>
+      <div class="prog"><span></span></div>
+      <div class="mtime"><span>01:12</span><span>03:20</span></div>
+      <div class="mctl"><span>⏮</span><span class="play">▶</span><span>⏭</span><span>☰</span></div>
+    </div>
+  </aside>
+
+  <section class="center">
+    <div class="card cats">
+      <a href="#">归档<em>12</em></a>
+      <a href="#" class="on">随笔<em>5</em></a>
+      <a href="#">游戏开发<em>4</em></a>
+      <a href="#">图形学<em>3</em></a>
+      <a href="#">算法<em>2</em></a>
+      <a href="#">更多 ›</a>
+    </div>
+
+    <article class="card post">
+      <div class="meta"><span>584 字</span><span>3 分钟</span></div>
+      <h2>开始</h2>
+      <div class="meta"><span>2026-11-29</span><span>随笔</span></div>
+      <div class="chips"><span># 开始</span></div>
+
+      <h3>环境配置</h3>
+      <p>这一版把整页换成了晴天粉色，雨从顶上一直落到最底下，中栏也不让开——它落在卡片背后，卡片是半透明白，所以是<b>隔着玻璃看雨</b>的感觉。</p>
+      <p>雨条自己带一点点白光和很轻的投影，长度从 20 到 90 像素不等，所以不会像条纹布，更像外面真的在下。</p>
+      <div class="quote">不满屏的时候先落下半屏；满屏的时候铺满整个视口，不出现半截雨。</div>
+
+      <h3>代码踩坑</h3>
+      <p>头图用的是一张现成的海报，靠 <b>background-size: cover</b> 撑满，标题压在上面，靠多层白色外发光把字从花丛里捞出来。</p>
+      <p>下面留点空白，方便你看滚动时雨和文字的关系。</p>
+    </article>
+  </section>
+
+  <aside class="card toc">
+    <div class="hd"><i></i>文章目录</div>
+    <ol>
+      <li><a href="#" class="on"><b>1</b>环境配置</a></li>
+      <li><a href="#"><b>2</b>代码踩坑</a></li>
+      <li><a href="#" class="sub">· 头图与蒙版</a></li>
+      <li><a href="#" class="sub">· 雨的密度</a></li>
+      <li><a href="#"><b>3</b>类引用</a></li>
+    </ol>
+  </aside>
+
+</main>
+
+<footer>© 2026 Apocalypse · 用 Hexo 与 Fluid 搭建</footer>
+
+<script>
+(function(){
+  var host = document.getElementById('rain');
+  if(!host) return;
+  var COLORS = ['#f19ac4','#ef6fa9','#d97fae','#9ad3e6','#b9a6e6'];
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+  var i, d, frag = document.createDocumentFragment();
+  for(i=0;i<120;i++){
+    d = document.createElement('i');
+    d.style.setProperty('--h', rnd(20,90).toFixed(0)+'px');
+    d.style.setProperty('--c', COLORS[Math.floor(Math.random()*COLORS.length)]);
+    d.style.setProperty('--dur', rnd(6,16).toFixed(2)+'s');
+    d.style.setProperty('--d', (-rnd(0,16)).toFixed(2)+'s');
+    d.style.left = rnd(0,100).toFixed(2)+'%';
+    frag.appendChild(d);
+  }
+  host.appendChild(frag);
+})();
+</script>
+<script>
+(function(){
+  var pet = document.getElementById('pet');
+  if(!pet) return;
+  var showing = false, timer = null, rnd = Math.random;
+
+  function blockers(){
+    var list = [];
+    document.querySelectorAll('.card, nav, footer, .post-hd, #toc, .hero .txt').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.width > 4 && r.height > 4) list.push(r);
+    });
+    return list;
+  }
+  function isFree(x, y, w, h){
+    var m = 16;
+    if(x < 8 || y < 8 || x + w > innerWidth - 8 || y + h > innerHeight - 8) return false;
+    var rs = blockers();
+    for(var i = 0; i < rs.length; i++){
+      var r = rs[i];
+      if(x < r.right + m && x + w > r.left - m && y < r.bottom + m && y + h > r.top - m) return false;
+    }
+    return true;
+  }
+  function place(){
+    var w = 74 + Math.round(rnd() * 26);
+    var h = Math.round(w * 112 / 117);
+    pet.style.width = w + 'px';
+    for(var i = 0; i < 300; i++){
+      var x = rnd() * (innerWidth - w - 16) + 8;
+      var y = rnd() * (innerHeight - h - 16) + 8;
+      if(isFree(x, y, w, h)){
+        pet.style.left = x + 'px';
+        pet.style.top = y + 'px';
+        return true;
+      }
+    }
+    return false;
+  }
+  function appear(){
+    if(!place()) return false;
+    pet.classList.remove('out');
+    void pet.offsetWidth;
+    pet.classList.add('in');
+    pet.classList.add('live');
+    showing = true;
+    return true;
+  }
+  function vanish(){
+    if(!showing) return;
+    pet.classList.remove('in', 'live');
+    void pet.offsetWidth;
+    pet.classList.add('out');
+    showing = false;
+  }
+  function cycle(){
+    var wait;
+    if(showing){
+      vanish();
+      wait = 2600 + rnd() * 5200;
+    } else {
+      var ok = appear();
+      wait = ok ? (4200 + rnd() * 3000) : (1200 + rnd() * 1600);
+    }
+    timer = setTimeout(cycle, wait);
+  }
+  pet.addEventListener('click', function(){
+    pet.classList.add('show');
+    clearTimeout(pet._b);
+    pet._b = setTimeout(function(){ pet.classList.remove('show'); }, 2400);
+  });
+  window.addEventListener('resize', function(){
+    if(showing && !isFree(parseFloat(pet.style.left), parseFloat(pet.style.top), pet.offsetWidth, pet.offsetHeight)){
+      vanish();
+    }
+  });
+  setTimeout(cycle, 1200);
+})();
+</script></body>
+</html>

@@ -51,8 +51,8 @@ blog\
 │   ├─ tags\index.md        标签页
 │   ├─ links\index.md       友链页
 │   ├─ css\custom.css       ★ 自定义样式（卡片、导航、正文排版都在这）
-│   ├─ js\custom.js         公告卡关闭、音乐卡播放按钮
-│   └─ img\                 banner-ghost.jpg / avatar-ame.png / cover-ame.jpg / favicon.svg
+│   ├─ js\custom.js         ★ 整页数据雨、桌宠随机闪现、公告卡关闭、音乐卡按钮
+│   └─ img\                 banner-new.jpg（头图）/ avatar-pet.png（桌宠）/ cover-ame.jpg / favicon.svg
 └─ themes\                   没有！主题在 node_modules\hexo-theme-fluid
 ```
 
@@ -117,6 +117,13 @@ post_link_color_dark:"#ff8cc6"
 想换成一整套别的色（比如青色 / 玫红），把这三个变量和上面 yml 里那几个 `*_dark` 一起改就行。
 
 ---
+
+## 三点五、两个「电子幽灵」特效
+
+这两个东西都在 `source\js\custom.js` 里，纯 JS 生成 DOM + `custom.css` 里写动效，没有引入任何插件，所以关掉 JS 也只是没有特效、不影响阅读。
+
+- **整页数据雨**：`#ghost-rain` 是固定定位的一层，里面画 120 条细竖线（手机 58 条），各自随机长度、颜色（粉/玫红/蓝/青/紫）、下落时长 6–16 秒，`z-index: 0` 垫在正文下面。想调密度就改 `count = narrow ? 58 : 120`，想调快慢就改 `6 + Math.random() * 10`。
+- **桌宠**：`#pet-ghost` 在页面留白处随机出现（300 个候选点，避开导航、卡片、目录周围 16px 的区域），用 `clip-path: inset()` 切成横条做「撕开—闪烁—浮现」，消失时反向碎掉。想改节奏看 `setTimeout(cycle, ...)` 那几个延时。
 
 ## 四、写一篇新文章
 
