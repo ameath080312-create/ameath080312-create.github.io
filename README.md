@@ -165,7 +165,7 @@ deploy:
   branch: main
 ```
 
-本地 git 仓库也已经 init 并提交过（commit `init: 热尘的博客`），远端 `origin` 已指向上面那个仓库。
+本地 git 仓库也已经 init 并提交过（共 4 个 commit），远端 `origin` 已指向上面那个仓库。
 
 ### 剩下 4 步（要你手动做，因为推送要登录你的 GitHub）
 
