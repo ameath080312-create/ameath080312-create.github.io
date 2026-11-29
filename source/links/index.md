@@ -9,19 +9,14 @@ banner_img: /img/banner.svg
 
 <a class="link-item" href="https://hexo.io" target="_blank" rel="noopener">
   <strong>Hexo</strong>
-  <span>快速、简洁的静态博客框架</span>
+  <span>生成这个博客的框架</span>
 </a>
 
 <a class="link-item" href="https://hexo.fluid-dev.com" target="_blank" rel="noopener">
   <strong>Fluid</strong>
-  <span>本站使用的主题，配置项非常多</span>
-</a>
-
-<a class="link-item" href="https://github.com" target="_blank" rel="noopener">
-  <strong>GitHub</strong>
-  <span>代码托管 / 部署 Pages</span>
+  <span>本站使用的主题</span>
 </a>
 
 </div>
 
-> 想把这里换成自己的友链：直接编辑本文件 `source/links/index.md`，按上面的结构复制一段 `<a class="link-item">` 即可。
+> 换成自己的友链：编辑 `source/links/index.md`，复制一段 `<a class="link-item">…</a>` 改链接和文字即可。想删光也行，页面会只剩这段提示。

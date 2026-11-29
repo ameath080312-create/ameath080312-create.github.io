@@ -105,7 +105,7 @@ font:
 
 # ---------------- 导航栏 ----------------
 navbar:
-  blog_title: "热尘的博客"
+  blog_title: "Apocalypse"
   ground_glass:
     enable: true
     px: 6
@@ -142,7 +142,7 @@ scroll_top_arrow:
 # ---------------- 页脚 ----------------
 footer:
   content: '
-    <span>© 2026 热尘 · 用 Hexo 与 Fluid 搭建</span>
+    <span>© 2026 Apocalypse · 用 Hexo 与 Fluid 搭建</span>
   '
   statistics:
     enable: false
@@ -154,7 +154,7 @@ index:
   banner_mask_alpha: 0.28
   slogan:
     enable: true
-    text: "记录 · 游戏开发 / 图形学 / AI"
+    text: "记录一些想法与笔记"
     api:
       enable: false
       url: ""
@@ -241,11 +241,11 @@ about:
   banner_img_height: 60
   banner_mask_alpha: 0.3
   avatar: /img/avatar.svg
-  name: "热尘"
-  intro: "游戏开发者 / AI 爱好者"
+  name: "Apocalypse"
+  intro: "一句话介绍自己"
   icons:
-    - { class: "iconfont icon-github-fill", link: "https://github.com/", color: "#ffffff", hover_color: "#c084fc" }
-    - { class: "iconfont icon-mail-fill", link: "mailto:hello@example.com", color: "#ffffff", hover_color: "#c084fc" }
+    - { class: "iconfont icon-github-fill", link: "https://github.com/ameath080312-create", color: "#ffffff", hover_color: "#c084fc" }
+    - { class: "iconfont icon-mail-fill", link: "mailto:ameath080312@icloud.com", color: "#ffffff", hover_color: "#c084fc" }
     - { class: "iconfont icon-rss-fill", link: "/atom.xml", color: "#ffffff", hover_color: "#c084fc" }
 
 # ---------------- 分类 / 标签 / 归档页 ----------------

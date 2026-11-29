@@ -4,26 +4,27 @@ layout: about
 date: 2026-01-01 00:00:00
 ---
 
-## 你好，我是热尘
+## 你好，我是 Apocalypse
 
-游戏开发工程师，主要做 Unity / Unreal 的客户端开发，业余折腾图形学和一点点 AI。
+这里写一两句话介绍自己：在做什么、关心什么、为什么写博客。
 
-这个博客用来放三类东西：
+## 我在做什么
 
-- **游戏开发**：引擎用法、工程结构、性能优化
-- **算法竞赛**：数据结构与算法的复习笔记
-- **技术读物**：读书笔记和零散想法
+- 方向一：……
+- 方向二：……
+- 方向三：……
 
 ## 这个站点
 
 - 用 [Hexo](https://hexo.io/) 生成，主题基于 [Fluid](https://github.com/fluid-dev/hexo-theme-fluid) 定制
 - 深色紫黑配色、左侧作者 / 公告 / 音乐卡片、右侧文章目录
-- 所有资源（头图、头像、图标）都是本地生成，不依赖外网 CDN
+- 头图、头像、图标都是本地文件，不依赖外网 CDN
 - 托管在 GitHub Pages
 
 ## 联系我
 
-- GitHub：<https://github.com/>
-- 邮箱：<mailto:hello@example.com>
+- GitHub：<https://github.com/ameath080312-create>
+- 邮箱：<mailto:ameath080312@icloud.com>
 
-> 上面这些信息都在 `source/about/index.md` 和 `_config.fluid.yml` 里，改起来很快。
+> 这个页面的文字在 `source/about/index.md`；
+> 上面那块头像、名字和简介在 `_config.fluid.yml` 的 `about:` 段里改。

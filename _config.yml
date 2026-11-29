@@ -2,11 +2,11 @@
 # 完整说明：https://hexo.io/zh-cn/docs/configuration
 
 # ----------------------- 站点信息 -----------------------
-title: 热尘的博客
-subtitle: "游戏开发 · AI 爱好者"
-description: "记录 Unity / UE、图形学、算法和一些胡思乱想。"
-keywords: "Unity, UE, 游戏开发, 图形学, 算法, 笔记"
-author: 热尘
+title: Apocalypse
+subtitle: "记录一些想法与笔记"
+description: "Apocalypse 的个人博客。"
+keywords: "博客, 笔记"
+author: Apocalypse
 language: zh-CN
 timezone: "Asia/Shanghai"
 
